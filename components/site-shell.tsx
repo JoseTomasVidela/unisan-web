@@ -3,25 +3,38 @@
 import { useState } from "react";
 import Link from "./simple-link";
 
+const businessLines=[
+  ["Baños químicos","/soluciones/banos-quimicos"],
+  ["Unibox","/soluciones/trailer-lujo-eventos"],
+  ["Manejo de fosas y grasas","/soluciones/manejo-fosas-grasas"],
+  ["Economía circular","/soluciones/economia-circular"],
+  ["Residuos industriales","/soluciones/residuos-industriales"],
+  ["Manejo de escombros","/soluciones/manejo-escombros"],
+  ["Residuos peligrosos","/soluciones/residuos-peligrosos"],
+] as const;
+
 export function Logo({inverse=false}:{inverse?:boolean}) {
-  const source=inverse ? "/images/unisan/brand/unisan-logo-footer.png" : "/images/unisan/brand/unisan-logo.jpg";
-  return <Link href="/" className={`logo${inverse ? " logo-inverse" : ""}`} aria-label="UNISAN, inicio"><img src={source} alt="UNISAN"/></Link>;
+  return <Link href="/" className={`logo${inverse ? " logo-inverse" : ""}`} aria-label="UNISAN, inicio"><img src="/images/brand/UNISAN%20LOGO-01.png" alt="UNISAN"/></Link>;
 }
 
 export function Header() {
   const [open,setOpen] = useState(false);
+  const [linesOpen,setLinesOpen] = useState(false);
   return <>
     <div className="topbar"><div className="container topbar-inner"><span>Soluciones ambientales y baños químicos para tu operación</span><a href="https://clientes.unisan.cl/">Acceso Clientes ↗</a></div></div>
     <header className="header"><nav className="container nav" aria-label="Navegación principal">
       <Logo/>
       <div className={`nav-links ${open ? "open" : ""}`}>
-        <Link href="/soluciones">Líneas de negocio</Link>
-        <Link href="/activos">Activos</Link>
+        <div className={`business-menu ${linesOpen ? "open" : ""}`}>
+          <div className="business-menu-trigger"><Link href="/soluciones">Líneas de negocio</Link><button type="button" aria-label="Mostrar líneas de negocio" aria-expanded={linesOpen} onClick={()=>setLinesOpen(value=>!value)}>⌄</button></div>
+          <div className="business-submenu" aria-label="Líneas de negocio">{businessLines.map(([label,href])=><Link href={href} key={href}>{label}</Link>)}</div>
+        </div>
+        <Link href="/equipos">Equipos</Link>
         <Link href="/nosotros">Nosotros</Link>
         <Link href="/contacto">Contacto</Link>
-        <div className="mobile-nav-cta"><Link className="btn btn-primary" href="/solicitar-cotizacion">Solicitar cotización <span className="arrow">↗</span></Link></div>
+        <div className="mobile-nav-cta"><Link className="btn btn-primary" href="/solicitar-cotizacion">Cotiza <span className="arrow">↗</span></Link></div>
       </div>
-      <Link className="btn btn-primary header-quote" href="/solicitar-cotizacion">Solicitar cotización <span className="arrow">↗</span></Link>
+      <Link className="btn btn-primary header-quote" href="/solicitar-cotizacion">Cotiza <span className="arrow">↗</span></Link>
       <button className="menu-button" aria-expanded={open} aria-label="Abrir menú" onClick={()=>setOpen(!open)}>{open ? "×" : "☰"}</button>
     </nav></header>
   </>;
@@ -32,7 +45,7 @@ export function Footer({whatsappContext}:{whatsappContext?:string}) {
     <div className="footer-grid">
       <div className="footer-column footer-brand"><Logo inverse/><p>Gestión de residuos, economía circular y arriendo de baños químicos para empresas, faenas mineras y eventos.</p><address><span>Las Esteras Norte 2351, Quilicura</span><a href="tel:+56225772400">+56 2 2577 2400</a><a href="mailto:contacto@unisan.cl">contacto@unisan.cl</a></address></div>
       <nav className="footer-column" aria-label="Soluciones del footer"><h3>Soluciones</h3><Link href="/soluciones/banos-quimicos">Baños químicos</Link><Link href="/soluciones/trailer-lujo-eventos">Unibox</Link><Link href="/soluciones/manejo-fosas-grasas">Fosas y grasas</Link><Link href="/soluciones/economia-circular">Economía circular</Link><Link href="/soluciones/residuos-industriales">Residuos industriales</Link><Link href="/soluciones/manejo-escombros">Escombros</Link><Link href="/soluciones/residuos-peligrosos">Residuos peligrosos</Link></nav>
-      <nav className="footer-column" aria-label="UNISAN en el footer"><h3>UNISAN</h3><Link href="/nosotros">Nosotros</Link><Link href="/contacto">Contacto</Link><a href="https://www.eticaunisan.cl/" target="_blank" rel="noopener noreferrer">Canal de Denuncias ↗</a><Link href="/solicitar-cotizacion">Solicitar cotización</Link><a href="https://clientes.unisan.cl/" target="_blank" rel="noopener noreferrer">Acceso Clientes ↗</a></nav>
+      <nav className="footer-column" aria-label="UNISAN en el footer"><h3>UNISAN</h3><Link href="/nosotros">Nosotros</Link><Link href="/contacto">Contacto</Link><a href="https://www.eticaunisan.cl/" target="_blank" rel="noopener noreferrer">Canal de Denuncias ↗</a><Link href="/solicitar-cotizacion">Cotiza</Link><a href="https://clientes.unisan.cl/" target="_blank" rel="noopener noreferrer">Acceso Clientes ↗</a></nav>
       <nav className="footer-column" aria-label="Más información"><h3>Más información</h3><a href="https://www.instagram.com/unisan_uniboxs/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.linkedin.com/company/unisan-chile" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></nav>
     </div>
     <div className="footer-bottom"><span>© 2026 UNISAN. Todos los derechos reservados.</span><span>Soluciones para una gestión responsable.</span></div>
