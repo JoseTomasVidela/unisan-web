@@ -13,6 +13,16 @@ const businessLines=[
   ["Residuos peligrosos","/soluciones/residuos-peligrosos"],
 ] as const;
 
+const equipmentCategories=[
+  ["Baños químicos y equipamiento sanitario","/equipos/categoria/banos-quimicos-y-equipamiento-sanitario"],
+  ["Trailer","/equipos/categoria/trailer"],
+  ["Equipamiento para eventos, agua e higiene","/equipos/categoria/eventos-agua-e-higiene"],
+  ["Contenedores y tolvas","/equipos/categoria/contenedores-y-tolvas"],
+  ["Compactadores y maquinaria","/equipos/categoria/compactadores-y-maquinaria"],
+  ["Puntos limpios y segregación","/equipos/categoria/puntos-limpios-y-segregacion"],
+  ["Servicios operativos asociados","/equipos/categoria/servicios-operativos-asociados"],
+] as const;
+
 export function Logo({inverse=false}:{inverse?:boolean}) {
   return <Link href="/" className={`logo${inverse ? " logo-inverse" : ""}`} aria-label="UNISAN, inicio"><img src="/images/brand/UNISAN%20LOGO-01.png" alt="UNISAN"/></Link>;
 }
@@ -20,16 +30,20 @@ export function Logo({inverse=false}:{inverse?:boolean}) {
 export function Header() {
   const [open,setOpen] = useState(false);
   const [linesOpen,setLinesOpen] = useState(false);
+  const [equipmentOpen,setEquipmentOpen] = useState(false);
   return <>
     <div className="topbar"><div className="container topbar-inner"><span>Soluciones ambientales y baños químicos para tu operación</span><a href="https://clientes.unisan.cl/">Acceso Clientes ↗</a></div></div>
     <header className="header"><nav className="container nav" aria-label="Navegación principal">
       <Logo/>
       <div className={`nav-links ${open ? "open" : ""}`}>
         <div className={`business-menu ${linesOpen ? "open" : ""}`}>
-          <div className="business-menu-trigger"><Link href="/soluciones">Líneas de negocio</Link><button type="button" aria-label="Mostrar líneas de negocio" aria-expanded={linesOpen} onClick={()=>setLinesOpen(value=>!value)}>⌄</button></div>
-          <div className="business-submenu" aria-label="Líneas de negocio">{businessLines.map(([label,href])=><Link href={href} key={href}>{label}</Link>)}</div>
+          <div className="business-menu-trigger"><button type="button" aria-expanded={linesOpen} onClick={()=>{setLinesOpen(value=>!value);setEquipmentOpen(false)}}>Líneas de negocio</button></div>
+          <div className="business-submenu" aria-label="Líneas de negocio"><Link className="submenu-all" href="/soluciones">Ver todas las líneas de negocio</Link>{businessLines.map(([label,href])=><Link href={href} key={href}>{label}</Link>)}</div>
         </div>
-        <Link href="/equipos">Equipos</Link>
+        <div className={`business-menu ${equipmentOpen ? "open" : ""}`}>
+          <div className="business-menu-trigger"><button type="button" aria-expanded={equipmentOpen} onClick={()=>{setEquipmentOpen(value=>!value);setLinesOpen(false)}}>Equipos</button></div>
+          <div className="business-submenu equipment-submenu" aria-label="Categorías de equipos"><Link className="submenu-all" href="/equipos">Ver todos los equipos</Link>{equipmentCategories.map(([label,href])=><Link href={href} key={href}>{label}</Link>)}</div>
+        </div>
         <Link href="/nosotros">Nosotros</Link>
         <Link href="/contacto">Contacto</Link>
         <div className="mobile-nav-cta"><Link className="btn btn-primary" href="/solicitar-cotizacion">Cotiza <span className="arrow">↗</span></Link></div>

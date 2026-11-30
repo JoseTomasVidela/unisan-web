@@ -212,15 +212,17 @@ a.btn-dark:hover,a.btn-dark:focus-visible,button.btn-dark:hover,button.btn-dark:
 
 /* Accessible business-lines navigation. */
 .business-menu{position:relative}
-.business-menu-trigger{display:flex;align-items:center;gap:5px}
-.business-menu-trigger>button{display:grid;width:28px;height:28px;place-items:center;border:0;border-radius:4px;background:transparent;color:#004a6d;font-size:1rem;cursor:pointer}
+.business-menu-trigger{display:flex;align-items:center}
+.business-menu-trigger>button{border:0;border-radius:4px;padding:5px 3px;background:transparent;color:#004a6d;font-family:Poppins,Arial,sans-serif;font-size:inherit;font-weight:700;cursor:pointer}
 .business-menu-trigger>button:hover,.business-menu-trigger>button:focus-visible{background:#edf5f8;outline:2px solid #0080c6;outline-offset:1px}
 .business-submenu{position:absolute;z-index:100;top:calc(100% + 18px);left:-18px;display:none;width:290px;border:1px solid #dbe5ea;border-radius:4px;padding:8px;background:#fff;box-shadow:0 16px 38px rgba(0,74,109,.18)}
 .business-submenu:before{position:absolute;right:0;bottom:100%;left:0;height:20px;content:""}
 .business-submenu a{display:block;border-radius:3px;padding:10px 12px;color:#004a6d;font-size:.88rem;line-height:1.25}
 .business-submenu a:hover,.business-submenu a:focus-visible{background:#edf5f8;outline:0}
+.business-submenu .submenu-all{border-bottom:1px solid #dbe5ea;border-radius:0;margin-bottom:5px;color:#006a9f;font-weight:700}
+.equipment-submenu{width:330px}
 .business-menu:hover .business-submenu,.business-menu:focus-within .business-submenu,.business-menu.open .business-submenu{display:block}
-@media(max-width:900px){.business-menu-trigger{justify-content:space-between}.business-menu-trigger>button{width:42px;height:38px}.business-submenu{position:static;width:auto;border:0;border-left:2px solid #dbe5ea;border-radius:0;margin:9px 0 2px 8px;padding:2px 0 2px 10px;box-shadow:none}.business-menu:hover .business-submenu,.business-menu:focus-within .business-submenu{display:none}.business-menu.open .business-submenu{display:block}.business-submenu:before{display:none}}
+@media(max-width:900px){.business-menu-trigger>button{width:100%;min-height:38px;padding:5px 0;text-align:left}.business-submenu,.equipment-submenu{position:static;width:auto;border:0;border-left:2px solid #dbe5ea;border-radius:0;margin:9px 0 2px 8px;padding:2px 0 2px 10px;box-shadow:none}.business-menu:hover .business-submenu,.business-menu:focus-within .business-submenu{display:none}.business-menu.open .business-submenu{display:block}.business-submenu:before{display:none}}
 
 /* Compact contact page. */
 .contact-page{padding:34px 0 64px;background:#fff}.contact-heading{margin-bottom:22px}.contact-heading h1{margin:10px 0 0;color:#004a6d;font-family:Poppins,sans-serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:600;letter-spacing:-.035em;line-height:1.1}.contact-page .contact-grid{align-items:start;gap:32px}.contact-page .contact-main{padding:32px}.contact-page .contact-main h2{margin:8px 0 20px;font-size:clamp(1.45rem,2.5vw,1.9rem);line-height:1.18}.contact-page .contact-actions{gap:14px}.contact-page .contact-actions article{padding:26px}.contact-page .contact-actions h3{margin:0;color:#004a6d;font-size:1.2rem}.contact-page .contact-actions p{margin:10px 0 18px;color:#596d76;line-height:1.55}.contact-whatsapp-link{display:inline-flex;align-items:center;gap:11px;border-radius:5px;padding:7px 10px 7px 7px;color:#147b49;font-family:Poppins,sans-serif;font-weight:700;transition:background-color .2s,color .2s}.contact-whatsapp-link svg{width:36px;height:36px;flex:0 0 36px;fill:#25d366}.contact-whatsapp-link:hover,.contact-whatsapp-link:focus-visible{background:#eaf8ef;color:#0e633a;outline:2px solid #199a5b;outline-offset:2px}
