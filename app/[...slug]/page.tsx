@@ -25,7 +25,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
   const {slug}=await params;
   const catalogRoot=slug[0]==="equipos"||slug[0]==="activos";
   if(slug[0]==="soluciones"&&(slug[1]==="banos-quimicos"||slug[1]==="unidades-sanitarias"))return {title:"Arriendo de Baños Químicos",description:"Arriendo y mantención de baños químicos para empresas, construcción, minería y eventos. Conoce las soluciones de UNISAN y solicita una cotización."};
-  if(slug[0]==="soluciones"&&slug[1]==="trailer-lujo-eventos")return {title:"Unibox",description:"Unibox, trailers y baños premium para eventos y proyectos temporales."};
+  if(slug[0]==="soluciones"&&slug[1]==="trailer-lujo-eventos")return {title:"Eventos",description:"Baños premium, trailers de lujo y soluciones Unibox para eventos y proyectos temporales."};
   if(slug[0]==="soluciones"&&!slug[1])return {title:"Soluciones Ambientales y Baños Químicos",description:"Conoce las líneas de negocio de UNISAN: arriendo de baños químicos, gestión de residuos, economía circular, escombros, fosas y grasas."};
   if(catalogRoot&&!slug[1])return {title:"Equipos para Operaciones",description:"Explora equipos para apoyar requerimientos sanitarios, ambientales y operativos, incluidos baños químicos y equipamiento complementario."};
   if(catalogRoot&&slug[1]==="categoria"&&slug[2]){

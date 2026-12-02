@@ -1,6 +1,8 @@
 import catalogData from "@/data/activos-unisan.json";
 import Link from "./simple-link";
 import { SiteShell } from "./site-shell";
+import { equipmentBusinessLines } from "@/lib/business-lines";
+import type { BusinessLineId } from "@/lib/business-lines";
 
 type Photo={local_path:string|null;source_url:string;verification:string};
 type Asset={
@@ -36,8 +38,8 @@ export const assetCategories:AssetCategory[]=[
   },
   {
     slug:"trailer",
-    name:"Trailer",
-    description:"Tráileres sanitarios para eventos y requerimientos de distinto estándar.",
+    name:"Trailer de lujo",
+    description:"Trailers de lujo para eventos y requerimientos de distinto estándar.",
     coverId:"trailer-gold",
     kind:"activos",
     assetIds:["trailer-gold","trailer-minusvalido","trailer-presidencial","trailer-silver","trailer-vip"],
@@ -86,15 +88,10 @@ export const assetCategories:AssetCategory[]=[
 
 const categoryByAssetId=new Map(assetCategories.flatMap(category=>category.assetIds.map(id=>[id,category] as const)));
 
-export type QuoteEquipmentOption={id:string;name:string;capacities:number[];quoteType:"residuos"|"banos-quimicos"|"eventos"};
-const quoteTypeByCategory:Record<string,QuoteEquipmentOption["quoteType"]>={
-  "banos-quimicos-y-equipamiento-sanitario":"banos-quimicos",
-  "trailer":"eventos",
-};
+export type QuoteEquipmentOption={id:string;name:string;capacities:number[];businessLines:BusinessLineId[]};
 export const quoteEquipmentOptions:QuoteEquipmentOption[]=assets.map(asset=>{
   const slug=asset.slug_comercial||asset.id;
-  const category=categoryByAssetId.get(slug);
-  return {id:slug,name:asset.nombre,capacities:asset.capacidades_m3||[],quoteType:quoteTypeByCategory[category?.slug||""]||"residuos"};
+  return {id:slug,name:asset.nombre,capacities:asset.capacidades_m3||[],businessLines:equipmentBusinessLines[slug]||[]};
 }).sort((a,b)=>a.name.localeCompare(b.name,"es"));
 
 function imagePath(asset?:Asset){
@@ -102,8 +99,8 @@ function imagePath(asset?:Asset){
   return photo?.local_path ? `/${photo.local_path.replace(/^public\//,"")}` : null;
 }
 
-function CatalogHero({title,lead,trail}:{title:string;lead:string;trail?:React.ReactNode}){
-  return <section className="assets-hero"><div className="container"><nav className="asset-breadcrumb" aria-label="Migas de pan"><Link href="/">Inicio</Link><span>/</span><Link href="/equipos">Equipos</Link>{trail}</nav><p className="eyebrow">Catálogo UNISAN</p><h1>{title}</h1><p>{lead}</p></div></section>;
+function CatalogHero({title,lead,trail,compact=false}:{title:string;lead:string;trail?:React.ReactNode;compact?:boolean}){
+  return <section className={`assets-hero ${compact?"assets-hero-compact":""}`}><div className="container"><nav className="asset-breadcrumb" aria-label="Migas de pan"><Link href="/">Inicio</Link><span>/</span><Link href="/equipos">Equipos</Link>{trail}</nav>{!compact&&<p className="eyebrow">Catálogo UNISAN</p>}<h1>{title}</h1><p>{lead}</p></div></section>;
 }
 
 export function AssetCategoryCard({category}:{category:AssetCategory}){
@@ -137,8 +134,8 @@ export function AssetCategoryPage({slug}:{slug:string}){
   const category=assetCategories.find(item=>item.slug===slug);
   if(!category)return <AssetsIndexPage/>;
   const categoryAssets=category.assetIds.map(id=>assetById.get(id)).filter((asset):asset is Asset=>Boolean(asset));
-  return <SiteShell><CatalogHero title={category.name} lead={category.description} trail={<><span>/</span><span>{category.name}</span></>}/>
-    <section className="section assets-section"><div className="container"><div className="asset-category-toolbar"><Link className="asset-back-link" href="/equipos">← Volver a Equipos</Link><span>{categoryAssets.length} {category.kind==="servicios"?"servicios":"equipos"}</span></div><div className="asset-grid">{categoryAssets.map(asset=><AssetCard asset={asset} key={asset.id}/>)}</div></div></section>
+  return <SiteShell><CatalogHero compact title={category.name} lead={category.description} trail={<><span>/</span><span>{category.name}</span></>}/>
+    <section className="section assets-section assets-category-section"><div className="container"><div className="asset-category-toolbar"><Link className="asset-back-link" href="/equipos">← Volver a Equipos</Link><span>{categoryAssets.length} {category.kind==="servicios"?"servicios":"equipos"}</span></div><div className="asset-grid">{categoryAssets.map(asset=><AssetCard asset={asset} key={asset.id}/>)}</div></div></section>
   </SiteShell>;
 }
 

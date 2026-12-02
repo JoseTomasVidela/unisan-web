@@ -2,20 +2,11 @@
 
 import { useState } from "react";
 import Link from "./simple-link";
-
-const businessLines=[
-  ["Baños químicos","/soluciones/banos-quimicos"],
-  ["Unibox","/soluciones/trailer-lujo-eventos"],
-  ["Manejo de fosas y grasas","/soluciones/manejo-fosas-grasas"],
-  ["Economía circular","/soluciones/economia-circular"],
-  ["Residuos industriales","/soluciones/residuos-industriales"],
-  ["Manejo de escombros","/soluciones/manejo-escombros"],
-  ["Residuos peligrosos","/soluciones/residuos-peligrosos"],
-] as const;
+import { businessLines } from "@/lib/business-lines";
 
 const equipmentCategories=[
   ["Baños químicos y equipamiento sanitario","/equipos/categoria/banos-quimicos-y-equipamiento-sanitario"],
-  ["Trailer","/equipos/categoria/trailer"],
+  ["Trailer de lujo","/equipos/categoria/trailer"],
   ["Equipamiento para eventos, agua e higiene","/equipos/categoria/eventos-agua-e-higiene"],
   ["Contenedores y tolvas","/equipos/categoria/contenedores-y-tolvas"],
   ["Compactadores y maquinaria","/equipos/categoria/compactadores-y-maquinaria"],
@@ -38,7 +29,7 @@ export function Header() {
       <div className={`nav-links ${open ? "open" : ""}`}>
         <div className={`business-menu ${linesOpen ? "open" : ""}`}>
           <div className="business-menu-trigger"><button type="button" aria-expanded={linesOpen} onClick={()=>{setLinesOpen(value=>!value);setEquipmentOpen(false)}}>Líneas de negocio</button></div>
-          <div className="business-submenu" aria-label="Líneas de negocio"><Link className="submenu-all" href="/soluciones">Ver todas las líneas de negocio</Link>{businessLines.map(([label,href])=><Link href={href} key={href}>{label}</Link>)}</div>
+          <div className="business-submenu" aria-label="Líneas de negocio"><Link className="submenu-all" href="/soluciones">Ver todas las líneas de negocio</Link>{businessLines.map(line=><Link href={line.href} key={line.id}>{line.label}</Link>)}</div>
         </div>
         <div className={`business-menu ${equipmentOpen ? "open" : ""}`}>
           <div className="business-menu-trigger"><button type="button" aria-expanded={equipmentOpen} onClick={()=>{setEquipmentOpen(value=>!value);setLinesOpen(false)}}>Equipos</button></div>
@@ -58,7 +49,7 @@ export function Footer({whatsappContext}:{whatsappContext?:string}) {
   return <footer className="footer"><div className="container">
     <div className="footer-grid">
       <div className="footer-column footer-brand"><Logo inverse/><p>Gestión de residuos, economía circular y arriendo de baños químicos para empresas, faenas mineras y eventos.</p><address><span>Las Esteras Norte 2351, Quilicura</span><a href="tel:+56225772400">+56 2 2577 2400</a><a href="mailto:contacto@unisan.cl">contacto@unisan.cl</a></address></div>
-      <nav className="footer-column" aria-label="Soluciones del footer"><h3>Soluciones</h3><Link href="/soluciones/banos-quimicos">Baños químicos</Link><Link href="/soluciones/trailer-lujo-eventos">Unibox</Link><Link href="/soluciones/manejo-fosas-grasas">Fosas y grasas</Link><Link href="/soluciones/economia-circular">Economía circular</Link><Link href="/soluciones/residuos-industriales">Residuos industriales</Link><Link href="/soluciones/manejo-escombros">Escombros</Link><Link href="/soluciones/residuos-peligrosos">Residuos peligrosos</Link></nav>
+      <nav className="footer-column" aria-label="Soluciones del footer"><h3>Soluciones</h3><Link href="/soluciones/banos-quimicos">Baños químicos</Link><Link href="/soluciones/trailer-lujo-eventos">Eventos</Link><Link href="/soluciones/manejo-fosas-grasas">Fosas y grasas</Link><Link href="/soluciones/economia-circular">Economía circular</Link><Link href="/soluciones/residuos-industriales">Residuos industriales</Link><Link href="/soluciones/manejo-escombros">Escombros</Link><Link href="/soluciones/residuos-peligrosos">Residuos peligrosos</Link></nav>
       <nav className="footer-column" aria-label="UNISAN en el footer"><h3>UNISAN</h3><Link href="/nosotros">Nosotros</Link><Link href="/contacto">Contacto</Link><a href="https://www.eticaunisan.cl/" target="_blank" rel="noopener noreferrer">Canal de Denuncias ↗</a><Link href="/solicitar-cotizacion">Cotiza</Link><a href="https://clientes.unisan.cl/" target="_blank" rel="noopener noreferrer">Acceso Clientes ↗</a></nav>
       <nav className="footer-column" aria-label="Más información"><h3>Más información</h3><a href="https://www.instagram.com/unisan_uniboxs/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.linkedin.com/company/unisan-chile" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></nav>
     </div>
