@@ -15,7 +15,8 @@ const equipmentCategories=[
 ] as const;
 
 export function Logo({inverse=false}:{inverse?:boolean}) {
-  return <Link href="/" className={`logo${inverse ? " logo-inverse" : ""}`} aria-label="UNISAN, inicio"><img src="/images/brand/UNISAN%20LOGO-01.png" alt="UNISAN"/></Link>;
+  const source=inverse?"/images/unisan/brand/unisan-logo-footer.png":"/images/brand/UNISAN%20LOGO-01.png";
+  return <Link href="/" className={`logo${inverse ? " logo-inverse" : ""}`} aria-label="UNISAN, inicio"><img src={source} alt="UNISAN"/></Link>;
 }
 
 export function Header() {
